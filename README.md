@@ -1,6 +1,6 @@
-# Expense Tracker
+# Simple Expense Tracker
 
-Description
+A Shell Script expense tracking application designed to assist in managing a user's money.
 
 ## Installation
 
@@ -10,7 +10,7 @@ Description
 
 Description
 
-## Authors
+## Developers
+- Ancheta, Noah
 - Hamidi, Ilyas
 - Iusupova, Emiliia
-- Ancheta, Noah
