@@ -1,16 +1,34 @@
+
 # Simple Expense Tracker
 
-A Shell Script expense tracking application designed to assist in managing a user's money.
+A Bash scripting application designed to assist in managing a user's money.
 
 ## Installation
 
-Description
+Download the repository and open the project folder in the terminal.
+
+Grant execution permissions:
+
+```bash
+chmod +x *.sh
+```
 
 ## Usage
 
-Description
+Run the application:
+
+```bash
+./main.sh
+```
+
+Display available options:
+
+```bash
+./main.sh --help
+```
 
 ## Developers
+
 - Ancheta, Noah
 - Hamidi, Ilyas
 - Iusupova, Emiliia
