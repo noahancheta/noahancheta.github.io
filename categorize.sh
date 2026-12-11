@@ -11,7 +11,7 @@ fi
 
 while true
 do
-    read -p "Searcg Expense Category > " category
+    read -r -p "Search Expense Category > " category || exit
 
     if [ -n "$category" ]; then
         break
@@ -20,7 +20,9 @@ do
     echo "ERROR: EMPTY FIELD - PLEASE TRY AGAIN"
 done
 
-if ! grep -iq ":$category$" expenses.txt; then
+matches=$(CATEGORY="$category" awk -F: '("x" tolower($3)) == ("x" tolower(ENVIRON["CATEGORY"]))' expenses.txt) || exit 1
+
+if [ -z "$matches" ]; then
     echo "ERROR: NON-EXISTENT CATEGORY - $category"
     exit
 fi
@@ -29,11 +31,11 @@ echo
 
 echo "===== $category List ====="
 
-grep -i ":$category$" expenses.txt | awk -F: '{
+printf '%s\n' "$matches" | awk -F: '{
     printf "Item: %-10s Amount: $%-5s Category: %s\n", $1, $2, $3
 }'
 
-total=$(grep -i ":$category$" expenses.txt | awk -F: '{sum += $2} END {print sum}')
+total=$(printf '%s\n' "$matches" | awk -F: '{sum += $2} END {print sum}')
 
 echo
 echo "$category Total: \$$total"
